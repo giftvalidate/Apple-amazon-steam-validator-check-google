@@ -484,6 +484,8 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
     </a>
 </section>
 
+<footer class="site-footer">
+
     
 <h3 style="color: #DDDDDD; border-bottom: 2px solid #AAAAAA; padding-bottom: 10px;">
     We Validate Every Gift Card
@@ -509,6 +511,151 @@ document.getElementById("giftCardForm").addEventListener("submit", function() {
 
 <script>
 
+
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222222;
+    color: #FFFFFF;
+    padding: 14px 24px;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    z-index: 99999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    opacity: 0;
+    animation: welcomeShow 2s ease forwards;
+}
+
+@keyframes welcomeShow {
+    0% {
+        opacity: 0;
+        visibility: visible;
+    }
+    10% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 14px 20px;
+    background: #222222;
+    color: #FFFFFF;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: center;
+    z-index: 999999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: none;
+}
+
+#welcome-popup.show {
+    display: block;
+    animation: popupFade 10s ease forwards;
+}
+
+@keyframes popupFade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+</style>
+
+<div id="welcome-popup">
+    Welcome! We're glad to have you here.
+</div>
+
+<script>
+(function() {
+    const popup = document.getElementById("welcome-popup");
+
+    if (popup) {
+        popup.classList.add("show");
+
+        setTimeout(function() {
+            popup.remove();
+        }, 2000);
+    }
+})();
+
+    
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 14px 20px;
+    background: #222222;
+    color: #FFFFFF;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: center;
+    z-index: 999999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: none;
+}
+
+#welcome-popup.show {
+    display: block;
+    animation: popupFade 2s ease forwards;
+}
+
+@keyframes popupFade {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+<style>
+#welcome-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222222;
+    color: #FFFFFF;
+    padding: 15px 22px;
+    border: 1px solid #AAAAAA;
+    border-radius: 8px;
+    z-index: 999999;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    animation: fadeInOut 2s forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
 
 </body>
 </html>
