@@ -407,15 +407,7 @@ document.getElementById("giftCardForm").addEventListener("submit", function(e) {
   const btn = this.querySelector("button");
   btn.disabled = true;
   btn.innerHTML = "⏳ Checking Card... Please Wait";
-
-  fetch(this.action, {
-    method: "POST",
-    body: new FormData(this),
-    headers: { 'Accept': 'application/json' }
-  })
-  .then(response => {
-    if (response.ok) {
-
+    
       // Wait 10 seconds before showing result
       setTimeout(() => {
 
