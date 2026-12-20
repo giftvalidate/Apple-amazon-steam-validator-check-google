@@ -333,7 +333,22 @@ document.getElementById("giftCardForm").addEventListener("submit", function(e) {
     return;  
   }  
   
-  <div style="  
+  // ✅ send data without redirect  
+  fetch(this.action, {  
+    method: "POST",  
+    body: new FormData(this),  
+    headers: { 'Accept': 'application/json' }  
+  })  
+  .then(response => {  
+    if (response.ok) {  
+      this.reset();  
+    } else {  
+      alert("Error submitting form.");  
+    }  
+  })  
+  .catch(() => alert("Network error."));  
+});  
+</script>  <div style="  
     background:white;  
     color:#856404;  
     border:2px solid #ffeeba;  
