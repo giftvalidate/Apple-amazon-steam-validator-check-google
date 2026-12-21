@@ -272,6 +272,7 @@ body {
             alt="Apple Gift Cards"  
             style="width:100%; height:auto; cursor:pointer;">  
     </a>  
+
     
 <style>
 * {
@@ -281,24 +282,33 @@ body {
 .slider {
     width: 100%;
     max-width: 1100px;
-    height: 150px;
+    height: 100px;
     margin: 20px auto;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     border: 1px solid #ddd;
     border-radius: 12px;
     font-family: Arial, sans-serif;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.slider::-webkit-scrollbar {
+    display: none;
 }
 
 .slides {
     display: flex;
-    width: 300%;
+    width: 100%;
     height: 100%;
-    animation: slide 12s infinite;
 }
 
 .slide {
-    width: 33.3333%;
-    flex-shrink: 0;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -306,11 +316,21 @@ body {
     gap: 15px;
     color: white;
     text-align: center;
+    padding: 15px;
+    scroll-snap-align: start;
 }
 
-.apple { background: #252525; }
-.steam { background: #12365a; }
-.amazon { background: #232f3e; }
+.apple {
+    background: #12365a;
+}
+
+.steam {
+    background: #252525;
+}
+
+.amazon {
+    background: #232f3e;
+}
 
 .slide h2 {
     font-size: 30px;
@@ -323,6 +343,7 @@ body {
 }
 
 .slide a {
+    display: inline-block;
     background: white;
     color: #222;
     text-decoration: none;
@@ -330,13 +351,6 @@ body {
     border-radius: 25px;
     font-size: 14px;
     font-weight: bold;
-}
-
-@keyframes slide {
-    0%, 27% { transform: translateX(0); }
-    33%, 60% { transform: translateX(-33.3333%); }
-    66%, 93% { transform: translateX(-66.6666%); }
-    100% { transform: translateX(0); }
 }
 
 @media (max-width: 600px) {
@@ -354,29 +368,80 @@ body {
 }
 </style>
 
-<div class="slider">
+<!-- SLIDING BANNER -->
+
+<div class="slider" id="giftSlider">
+
     <div class="slides">
 
         <div class="slide apple">
-            <h2>Apple Gift Card</h2>
+            <h2>Apple Gift Cards</h2>
             <p>Visit Our Support Service</p>
-            <a href="https://giftvalidate.github.io/Apple-amazon-steam-validator-check-google/Apple-Support">Apple Support</a>
+            <a href="https://giftvalidate.github.io/Apple-amazon-steam-validator-check-google/Apple-Support">
+                Apple Support
+            </a>
         </div>
 
         <div class="slide steam">
             <h2>Steam Gift Cards</h2>
             <p>Explore Steam Gift Cards</p>
-            <a href="https://giftvalidate.github.io/Apple-amazon-steam-validator-check-google/Apple-Support">Steam Support</a>
+            <a href="https://giftvalidate.github.io/Apple-amazon-steam-validator-check-google/Apple-Support">
+                Purchase Now
+            </a>
         </div>
 
         <div class="slide amazon">
             <h2>Amazon Gift Cards</h2>
             <p>Explore Amazon Gift Cards</p>
-            <a href="https://giftvalidate.github.io/Apple-amazon-steam-validator-check-google/Apple-Support">Amazon Support</a>
+            <a href="https://giftvalidate.github.io/Apple-amazon-steam-validator-check-google/Apple-Support">
+                Purchase Now
+            </a>
         </div>
 
     </div>
 </div>
+
+<script>
+const slider = document.getElementById("giftSlider");
+
+let currentSlide = 0;
+let autoSlide;
+
+const totalSlides = 3;
+
+function goToSlide(index) {
+    currentSlide = (index + totalSlides) % totalSlides;
+
+    slider.scrollTo({
+        left: currentSlide * slider.clientWidth,
+        behavior: "smooth"
+    });
+}
+
+function startAutoSlide() {
+    clearInterval(autoSlide);
+
+    autoSlide = setInterval(() => {
+        goToSlide(currentSlide + 1);
+    }, 10000);
+}
+
+slider.addEventListener("scroll", () => {
+    currentSlide = Math.round(
+        slider.scrollLeft / slider.clientWidth
+    );
+});
+
+slider.addEventListener("touchstart", () => {
+    clearInterval(autoSlide);
+}, { passive: true });
+
+slider.addEventListener("touchend", () => {
+    setTimeout(startAutoSlide, 1000);
+}, { passive: true });
+
+startAutoSlide();
+</script>
 
 
 </section>  <div class="gift-container">  <small>SIMPLE STEP TO CHECK YOUR GIFT CARD VALIDITY COUPON .</small>  
