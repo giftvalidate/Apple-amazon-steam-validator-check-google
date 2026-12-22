@@ -152,6 +152,182 @@ body {
 
 </header>
 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smartphone Showcase</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+
+/* Main Section */
+.hero {
+    width: 100%;
+    min-height: 450px;
+    background: #f5f5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 15px;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* Heading */
+.hero h1 {
+    font-size: 90px;
+    font-weight: 700;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+/* Description */
+.hero p {
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.35;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: nowrap;
+}
+
+.hero-buttons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 190px;
+    padding: 14px 25px;
+    border-radius: 50px;
+    font-size: 23px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Learn More */
+.btn-primary {
+    background: #0071e3;
+    color: #fff;
+    border: 2px solid #0071e3;
+}
+
+/* Shop Now */
+.btn-secondary {
+    color: #0066a8;
+    border: 2px solid #0071a8;
+    background: transparent;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 600px) {
+
+    .hero {
+        min-height: 450px;
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
+    }
+
+    .hero p {
+        font-size: 25px;
+        line-height: 1.4;
+        margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .hero-buttons a {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 8px;
+        font-size: 16px;
+    }
+}
+
+/* Small Phones */
+@media screen and (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero p {
+        font-size: 21px;
+    }
+
+    .hero-buttons {
+        gap: 7px;
+    }
+
+    .hero-buttons a {
+        font-size: 14px;
+        padding: 10px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>iPhone</h1>
+
+        <p>
+            Discover our latest<br>
+            smartphone collection.
+        </p>
+
+        <div class="hero-buttons">
+
+            <!-- Learn More Redirect -->
+            <a href="https://www.iphonebasics.com/"
+               class="btn-primary">
+                Learn more
+            </a>
+
+            <!-- Shop Now Redirect -->
+            <a href="https://www.bestbuy.com/site/searchpage.jsp?id=pcat17071&st=iphone%20duo"
+               class="btn-secondary">
+                Shop now
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
 <a href="https://www.walmart.com/browse/services/walmart-gift-cards/6163033_1094765_96894_3720422?utm_source=chatgpt.com" target="_blank">
     <img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/apple-gift-cards-landing-202006_FMT_WHH?wid=1346&hei=542&fmt=jpeg"
          alt="Click Here"
